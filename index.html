@@ -1,1251 +1,742 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta property="description" content="Goploy is a self-service Continuous Delivery platform for busy development teams">
-	<meta property="keywords" content="goploy, ci, cd, automate testing, continuous delivery, continuous integration, server manager, open source">
-	<meta property="og:title" content="Goploy, Automate Software Testing and Delivery">
-	<meta property="og:description" content="Goploy is a self-service Continuous Delivery platform for busy development teams">
-	<meta property="og:type" content="website">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <style type="text/css">
-        .swal-icon--error {
-            border-color: #f27474;
-            -webkit-animation: animateErrorIcon 0.5s;
-            animation: animateErrorIcon 0.5s;
-        }
-
-        .swal-icon--error__x-mark {
-            position: relative;
-            display: block;
-            -webkit-animation: animateXMark 0.5s;
-            animation: animateXMark 0.5s;
-        }
-
-        .swal-icon--error__line {
-            position: absolute;
-            height: 5px;
-            width: 47px;
-            background-color: #f27474;
-            display: block;
-            top: 37px;
-            border-radius: 2px;
-        }
-
-        .swal-icon--error__line--left {
-            -webkit-transform: rotate(45deg);
-            transform: rotate(45deg);
-            left: 17px;
-        }
-
-        .swal-icon--error__line--right {
-            -webkit-transform: rotate(-45deg);
-            transform: rotate(-45deg);
-            right: 16px;
-        }
-
-        @-webkit-keyframes animateErrorIcon {
-            0% {
-                -webkit-transform: rotateX(100deg);
-                transform: rotateX(100deg);
-                opacity: 0;
-            }
-
-            to {
-                -webkit-transform: rotateX(0deg);
-                transform: rotateX(0deg);
-                opacity: 1;
-            }
-        }
-
-        @keyframes animateErrorIcon {
-            0% {
-                -webkit-transform: rotateX(100deg);
-                transform: rotateX(100deg);
-                opacity: 0;
-            }
-
-            to {
-                -webkit-transform: rotateX(0deg);
-                transform: rotateX(0deg);
-                opacity: 1;
-            }
-        }
-
-        @-webkit-keyframes animateXMark {
-            0% {
-                -webkit-transform: scale(0.4);
-                transform: scale(0.4);
-                margin-top: 26px;
-                opacity: 0;
-            }
-
-            50% {
-                -webkit-transform: scale(0.4);
-                transform: scale(0.4);
-                margin-top: 26px;
-                opacity: 0;
-            }
-
-            80% {
-                -webkit-transform: scale(1.15);
-                transform: scale(1.15);
-                margin-top: -6px;
-            }
-
-            to {
-                -webkit-transform: scale(1);
-                transform: scale(1);
-                margin-top: 0;
-                opacity: 1;
-            }
-        }
-
-        @keyframes animateXMark {
-            0% {
-                -webkit-transform: scale(0.4);
-                transform: scale(0.4);
-                margin-top: 26px;
-                opacity: 0;
-            }
-
-            50% {
-                -webkit-transform: scale(0.4);
-                transform: scale(0.4);
-                margin-top: 26px;
-                opacity: 0;
-            }
-
-            80% {
-                -webkit-transform: scale(1.15);
-                transform: scale(1.15);
-                margin-top: -6px;
-            }
-
-            to {
-                -webkit-transform: scale(1);
-                transform: scale(1);
-                margin-top: 0;
-                opacity: 1;
-            }
-        }
-
-        .swal-icon--warning {
-            border-color: #f8bb86;
-            -webkit-animation: pulseWarning 0.75s infinite alternate;
-            animation: pulseWarning 0.75s infinite alternate;
-        }
-
-        .swal-icon--warning__body {
-            width: 5px;
-            height: 47px;
-            top: 10px;
-            border-radius: 2px;
-            margin-left: -2px;
-        }
-
-        .swal-icon--warning__body,
-        .swal-icon--warning__dot {
-            position: absolute;
-            left: 50%;
-            background-color: #f8bb86;
-        }
-
-        .swal-icon--warning__dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            margin-left: -4px;
-            bottom: -11px;
-        }
-
-        @-webkit-keyframes pulseWarning {
-            0% {
-                border-color: #f8d486;
-            }
-
-            to {
-                border-color: #f8bb86;
-            }
-        }
-
-        @keyframes pulseWarning {
-            0% {
-                border-color: #f8d486;
-            }
-
-            to {
-                border-color: #f8bb86;
-            }
-        }
-
-        .swal-icon--success {
-            border-color: #a5dc86;
-        }
-
-        .swal-icon--success:after,
-        .swal-icon--success:before {
-            content: "";
-            border-radius: 50%;
-            position: absolute;
-            width: 60px;
-            height: 120px;
-            background: #fff;
-            -webkit-transform: rotate(45deg);
-            transform: rotate(45deg);
-        }
-
-        .swal-icon--success:before {
-            border-radius: 120px 0 0 120px;
-            top: -7px;
-            left: -33px;
-            -webkit-transform: rotate(-45deg);
-            transform: rotate(-45deg);
-            -webkit-transform-origin: 60px 60px;
-            transform-origin: 60px 60px;
-        }
-
-        .swal-icon--success:after {
-            border-radius: 0 120px 120px 0;
-            top: -11px;
-            left: 30px;
-            -webkit-transform: rotate(-45deg);
-            transform: rotate(-45deg);
-            -webkit-transform-origin: 0 60px;
-            transform-origin: 0 60px;
-            -webkit-animation: rotatePlaceholder 4.25s ease-in;
-            animation: rotatePlaceholder 4.25s ease-in;
-        }
-
-        .swal-icon--success__ring {
-            width: 80px;
-            height: 80px;
-            border: 4px solid hsla(98, 55%, 69%, 0.2);
-            border-radius: 50%;
-            box-sizing: content-box;
-            position: absolute;
-            left: -4px;
-            top: -4px;
-            z-index: 2;
-        }
-
-        .swal-icon--success__hide-corners {
-            width: 5px;
-            height: 90px;
-            background-color: #fff;
-            padding: 1px;
-            position: absolute;
-            left: 28px;
-            top: 8px;
-            z-index: 1;
-            -webkit-transform: rotate(-45deg);
-            transform: rotate(-45deg);
-        }
-
-        .swal-icon--success__line {
-            height: 5px;
-            background-color: #a5dc86;
-            display: block;
-            border-radius: 2px;
-            position: absolute;
-            z-index: 2;
-        }
-
-        .swal-icon--success__line--tip {
-            width: 25px;
-            left: 14px;
-            top: 46px;
-            -webkit-transform: rotate(45deg);
-            transform: rotate(45deg);
-            -webkit-animation: animateSuccessTip 0.75s;
-            animation: animateSuccessTip 0.75s;
-        }
-
-        .swal-icon--success__line--long {
-            width: 47px;
-            right: 8px;
-            top: 38px;
-            -webkit-transform: rotate(-45deg);
-            transform: rotate(-45deg);
-            -webkit-animation: animateSuccessLong 0.75s;
-            animation: animateSuccessLong 0.75s;
-        }
-
-        @-webkit-keyframes rotatePlaceholder {
-            0% {
-                -webkit-transform: rotate(-45deg);
-                transform: rotate(-45deg);
-            }
-
-            5% {
-                -webkit-transform: rotate(-45deg);
-                transform: rotate(-45deg);
-            }
-
-            12% {
-                -webkit-transform: rotate(-405deg);
-                transform: rotate(-405deg);
-            }
-
-            to {
-                -webkit-transform: rotate(-405deg);
-                transform: rotate(-405deg);
-            }
-        }
-
-        @keyframes rotatePlaceholder {
-            0% {
-                -webkit-transform: rotate(-45deg);
-                transform: rotate(-45deg);
-            }
-
-            5% {
-                -webkit-transform: rotate(-45deg);
-                transform: rotate(-45deg);
-            }
-
-            12% {
-                -webkit-transform: rotate(-405deg);
-                transform: rotate(-405deg);
-            }
-
-            to {
-                -webkit-transform: rotate(-405deg);
-                transform: rotate(-405deg);
-            }
-        }
-
-        @-webkit-keyframes animateSuccessTip {
-            0% {
-                width: 0;
-                left: 1px;
-                top: 19px;
-            }
-
-            54% {
-                width: 0;
-                left: 1px;
-                top: 19px;
-            }
-
-            70% {
-                width: 50px;
-                left: -8px;
-                top: 37px;
-            }
-
-            84% {
-                width: 17px;
-                left: 21px;
-                top: 48px;
-            }
-
-            to {
-                width: 25px;
-                left: 14px;
-                top: 45px;
-            }
-        }
-
-        @keyframes animateSuccessTip {
-            0% {
-                width: 0;
-                left: 1px;
-                top: 19px;
-            }
-
-            54% {
-                width: 0;
-                left: 1px;
-                top: 19px;
-            }
-
-            70% {
-                width: 50px;
-                left: -8px;
-                top: 37px;
-            }
-
-            84% {
-                width: 17px;
-                left: 21px;
-                top: 48px;
-            }
-
-            to {
-                width: 25px;
-                left: 14px;
-                top: 45px;
-            }
-        }
-
-        @-webkit-keyframes animateSuccessLong {
-            0% {
-                width: 0;
-                right: 46px;
-                top: 54px;
-            }
-
-            65% {
-                width: 0;
-                right: 46px;
-                top: 54px;
-            }
-
-            84% {
-                width: 55px;
-                right: 0;
-                top: 35px;
-            }
-
-            to {
-                width: 47px;
-                right: 8px;
-                top: 38px;
-            }
-        }
-
-        @keyframes animateSuccessLong {
-            0% {
-                width: 0;
-                right: 46px;
-                top: 54px;
-            }
-
-            65% {
-                width: 0;
-                right: 46px;
-                top: 54px;
-            }
-
-            84% {
-                width: 55px;
-                right: 0;
-                top: 35px;
-            }
-
-            to {
-                width: 47px;
-                right: 8px;
-                top: 38px;
-            }
-        }
-
-        .swal-icon--info {
-            border-color: #c9dae1;
-        }
-
-        .swal-icon--info:before {
-            width: 5px;
-            height: 29px;
-            bottom: 17px;
-            border-radius: 2px;
-            margin-left: -2px;
-        }
-
-        .swal-icon--info:after,
-        .swal-icon--info:before {
-            content: "";
-            position: absolute;
-            left: 50%;
-            background-color: #c9dae1;
-        }
-
-        .swal-icon--info:after {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            margin-left: -3px;
-            top: 19px;
-        }
-
-        .swal-icon {
-            width: 80px;
-            height: 80px;
-            border-width: 4px;
-            border-style: solid;
-            border-radius: 50%;
-            padding: 0;
-            position: relative;
-            box-sizing: content-box;
-            margin: 20px auto;
-        }
-
-        .swal-icon:first-child {
-            margin-top: 32px;
-        }
-
-        .swal-icon--custom {
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            border: none;
-            border-radius: 0;
-        }
-
-        .swal-icon img {
-            max-width: 100%;
-            max-height: 100%;
-        }
-
-        .swal-title {
-            color: rgba(0, 0, 0, 0.65);
-            font-weight: 600;
-            text-transform: none;
-            position: relative;
-            display: block;
-            padding: 13px 16px;
-            font-size: 27px;
-            line-height: normal;
-            text-align: center;
-            margin-bottom: 0;
-        }
-
-        .swal-title:first-child {
-            margin-top: 26px;
-        }
-
-        .swal-title:not(:first-child) {
-            padding-bottom: 0;
-        }
-
-        .swal-title:not(:last-child) {
-            margin-bottom: 13px;
-        }
-
-        .swal-text {
-            font-size: 16px;
-            position: relative;
-            float: none;
-            line-height: normal;
-            vertical-align: top;
-            text-align: left;
-            display: inline-block;
-            margin: 0;
-            padding: 0 10px;
-            font-weight: 400;
-            color: rgba(0, 0, 0, 0.64);
-            max-width: calc(100% - 20px);
-            overflow-wrap: break-word;
-            box-sizing: border-box;
-        }
-
-        .swal-text:first-child {
-            margin-top: 45px;
-        }
-
-        .swal-text:last-child {
-            margin-bottom: 45px;
-        }
-
-        .swal-footer {
-            text-align: right;
-            padding-top: 13px;
-            margin-top: 13px;
-            padding: 13px 16px;
-            border-radius: inherit;
-            border-top-left-radius: 0;
-            border-top-right-radius: 0;
-        }
-
-        .swal-button-container {
-            margin: 5px;
-            display: inline-block;
-            position: relative;
-        }
-
-        .swal-button {
-            background-color: #7cd1f9;
-            color: #fff;
-            border: none;
-            box-shadow: none;
-            border-radius: 5px;
-            font-weight: 600;
-            font-size: 14px;
-            padding: 10px 24px;
-            margin: 0;
-            cursor: pointer;
-        }
-
-        .swal-button:not([disabled]):hover {
-            background-color: #78cbf2;
-        }
-
-        .swal-button:active {
-            background-color: #70bce0;
-        }
-
-        .swal-button:focus {
-            outline: none;
-            box-shadow: 0 0 0 1px #fff, 0 0 0 3px rgba(43, 114, 165, 0.29);
-        }
-
-        .swal-button[disabled] {
-            opacity: 0.5;
-            cursor: default;
-        }
-
-        .swal-button::-moz-focus-inner {
-            border: 0;
-        }
-
-        .swal-button--cancel {
-            color: #555;
-            background-color: #efefef;
-        }
-
-        .swal-button--cancel:not([disabled]):hover {
-            background-color: #e8e8e8;
-        }
-
-        .swal-button--cancel:active {
-            background-color: #d7d7d7;
-        }
-
-        .swal-button--cancel:focus {
-            box-shadow: 0 0 0 1px #fff, 0 0 0 3px rgba(116, 136, 150, 0.29);
-        }
-
-        .swal-button--danger {
-            background-color: #e64942;
-        }
-
-        .swal-button--danger:not([disabled]):hover {
-            background-color: #df4740;
-        }
-
-        .swal-button--danger:active {
-            background-color: #cf423b;
-        }
-
-        .swal-button--danger:focus {
-            box-shadow: 0 0 0 1px #fff, 0 0 0 3px rgba(165, 43, 43, 0.29);
-        }
-
-        .swal-content {
-            padding: 0 20px;
-            margin-top: 20px;
-            font-size: medium;
-        }
-
-        .swal-content:last-child {
-            margin-bottom: 20px;
-        }
-
-        .swal-content__input,
-        .swal-content__textarea {
-            -webkit-appearance: none;
-            background-color: #fff;
-            border: none;
-            font-size: 14px;
-            display: block;
-            box-sizing: border-box;
-            width: 100%;
-            border: 1px solid rgba(0, 0, 0, 0.14);
-            padding: 10px 13px;
-            border-radius: 2px;
-            transition: border-color 0.2s;
-        }
-
-        .swal-content__input:focus,
-        .swal-content__textarea:focus {
-            outline: none;
-            border-color: #6db8ff;
-        }
-
-        .swal-content__textarea {
-            resize: vertical;
-        }
-
-        .swal-button--loading {
-            color: transparent;
-        }
-
-        .swal-button--loading~.swal-button__loader {
-            opacity: 1;
-        }
-
-        .swal-button__loader {
-            position: absolute;
-            height: auto;
-            width: 43px;
-            z-index: 2;
-            left: 50%;
-            top: 50%;
-            -webkit-transform: translateX(-50%) translateY(-50%);
-            transform: translateX(-50%) translateY(-50%);
-            text-align: center;
-            pointer-events: none;
-            opacity: 0;
-        }
-
-        .swal-button__loader div {
-            display: inline-block;
-            float: none;
-            vertical-align: baseline;
-            width: 9px;
-            height: 9px;
-            padding: 0;
-            border: none;
-            margin: 2px;
-            opacity: 0.4;
-            border-radius: 7px;
-            background-color: hsla(0, 0%, 100%, 0.9);
-            transition: background 0.2s;
-            -webkit-animation: swal-loading-anim 1s infinite;
-            animation: swal-loading-anim 1s infinite;
-        }
-
-        .swal-button__loader div:nth-child(3n + 2) {
-            -webkit-animation-delay: 0.15s;
-            animation-delay: 0.15s;
-        }
-
-        .swal-button__loader div:nth-child(3n + 3) {
-            -webkit-animation-delay: 0.3s;
-            animation-delay: 0.3s;
-        }
-
-        @-webkit-keyframes swal-loading-anim {
-            0% {
-                opacity: 0.4;
-            }
-
-            20% {
-                opacity: 0.4;
-            }
-
-            50% {
-                opacity: 1;
-            }
-
-            to {
-                opacity: 0.4;
-            }
-        }
-
-        @keyframes swal-loading-anim {
-            0% {
-                opacity: 0.4;
-            }
-
-            20% {
-                opacity: 0.4;
-            }
-
-            50% {
-                opacity: 1;
-            }
-
-            to {
-                opacity: 0.4;
-            }
-        }
-
-        .swal-overlay {
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            text-align: center;
-            font-size: 0;
-            overflow-y: auto;
-            background-color: rgba(0, 0, 0, 0.4);
-            z-index: 10000;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .swal-overlay:before {
-            content: " ";
-            display: inline-block;
-            vertical-align: middle;
-            height: 100%;
-        }
-
-        .swal-overlay--show-modal {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .swal-overlay--show-modal .swal-modal {
-            opacity: 1;
-            pointer-events: auto;
-            box-sizing: border-box;
-            -webkit-animation: showSweetAlert 0.3s;
-            animation: showSweetAlert 0.3s;
-            will-change: transform;
-        }
-
-        .swal-modal {
-            width: 478px;
-            opacity: 0;
-            pointer-events: none;
-            background-color: #fff;
-            text-align: center;
-            border-radius: 5px;
-            position: static;
-            margin: 20px auto;
-            display: inline-block;
-            vertical-align: middle;
-            -webkit-transform: scale(1);
-            transform: scale(1);
-            -webkit-transform-origin: 50% 50%;
-            transform-origin: 50% 50%;
-            z-index: 10001;
-            transition: opacity 0.2s, -webkit-transform 0.3s;
-            transition: transform 0.3s, opacity 0.2s;
-            transition: transform 0.3s, opacity 0.2s, -webkit-transform 0.3s;
-        }
-
-        @media (max-width: 500px) {
-            .swal-modal {
-                width: calc(100% - 20px);
-            }
-        }
-
-        @-webkit-keyframes showSweetAlert {
-            0% {
-                -webkit-transform: scale(1);
-                transform: scale(1);
-            }
-
-            1% {
-                -webkit-transform: scale(0.5);
-                transform: scale(0.5);
-            }
-
-            45% {
-                -webkit-transform: scale(1.05);
-                transform: scale(1.05);
-            }
-
-            80% {
-                -webkit-transform: scale(0.95);
-                transform: scale(0.95);
-            }
-
-            to {
-                -webkit-transform: scale(1);
-                transform: scale(1);
-            }
-        }
-
-        @keyframes showSweetAlert {
-            0% {
-                -webkit-transform: scale(1);
-                transform: scale(1);
-            }
-
-            1% {
-                -webkit-transform: scale(0.5);
-                transform: scale(0.5);
-            }
-
-            45% {
-                -webkit-transform: scale(1.05);
-                transform: scale(1.05);
-            }
-
-            80% {
-                -webkit-transform: scale(0.95);
-                transform: scale(0.95);
-            }
-
-            to {
-                -webkit-transform: scale(1);
-                transform: scale(1);
-            }
-        }
-    </style>
-    <link rel="icon" href="./assets/favicon.ico" />
-    <title>Goploy | Devops</title>
-    <link href="./assets/app.css" rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goploy — Lightweight Web Deployment &amp; Server Operations Platform</title>
+  <meta name="description" content="Goploy is an open-source web deployment and server operations platform built with Go and Vue 3. Ship code over SSH, Rsync, or SFTP with one-click rollback, health monitoring, Web SSH terminal, and SFTP file management." />
+  <meta name="keywords" content="goploy, web deployment, ci/cd, rollback, server operations, web ssh, sftp, devops, golang, vue3, open source" />
+  <link rel="canonical" href="https://goploy.cn/" />
+  <link rel="alternate" hreflang="en" href="https://goploy.cn/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://goploy.cn/zh/" />
+  <meta property="og:title" content="Goploy — Lightweight Web Deployment &amp; Server Operations Platform" />
+  <meta property="og:description" content="Single-binary, agentless code release, instant rollback, health monitoring, Web SSH terminal, and online SFTP in one unified web UI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://goploy.cn/" />
+  <meta property="og:image" content="https://goploy.cn/assets/screenshot-deploy-en.png" />
+  <link rel="icon" href="./assets/favicon.ico" />
+  <script>
+    if (localStorage.getItem('goploy-site-theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark')
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<body style="">
-    <noscript>
-        <strong>
-            We're sorry but main doesn't work properly without JavaScript enabled.
-            Please enable it to continue.
-        </strong>
-    </noscript>
-    <div id="app">
-        <div class="hello">
-            <div class="header py-10">
-                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div class="relative z-50 flex justify-between">
-                        <div class="flex items-center md:gap-x-12">
-                            <a class="flex items-center" href="https://www.goploy.icu/#">
-                                <img class="h-10 w-auto" src="./assets/logo.png" />
-                                <img class="h-6 w-auto px-1" src="./assets/goploy.png" />
-                            </a>
-                            <div class="hidden md:flex md:gap-x-6">
-                                <a href="#product"
-                                    class="inline-block rounded-lg py-1 px-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer">
-                                    Product
-                                </a>
-                                <a href="#features" 
-                                    class="inline-block rounded-lg py-1 px-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer">
-                                    Features
-                                </a>
-                                <a href="https://docs.goploy.icu/"
-                                    class="inline-block rounded-lg py-1 px-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer">
-                                    Document
-                                </a>
-                                <a href="#about" 
-                                    class="inline-block rounded-lg py-1 px-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer">
-                                    About
-                                </a>
-                                
-                            </div>
-                        </div>
-                        <div class="flex items-center">
-                            <a href="https://github.com/zhenorzz/goploy/stargazers" target="_blank">
-                                <img alt="GitHub stars" src="https://img.shields.io/github/stars/zhenorzz/goploy.svg?style=social">
-                            </a>
-                            <a style="margin-left: 5px" href="https://github.com/zhenorzz/goploy/network/members" target="_blank">
-                                <img alt="GitHub forks" src="https://img.shields.io/github/forks/zhenorzz/goploy.svg?style=social">
-                            </a>
-                            <a style="margin-left: 5px" href="https://gitee.com/goploy/goploy/stargazers" target="_blank">
-                                <img src="https://gitee.com/goploy/goploy/badge/star.svg?theme=dark">
-                            </a>
-                            <a style="margin-left: 5px" href="https://gitee.com/goploy/goploy/members" target="_blank">
-                                <img src="https://gitee.com/goploy/goploy/badge/fork.svg?theme=dark">
-                            </a>
-                            <a href="./zh" 
-                            style="margin-left: 5px"
-                                class="inline-block rounded-lg py-1 px-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer">
-                                中文
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="page1 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-20 text-center lg:pt-32 pb-32">
-                <h1
-                    class="mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight text-gray-900 sm:text-7xl">
-                    Easy
-                    <span class="relative whitespace-nowrap text-purple-700"><svg aria-hidden="true"
-                            viewBox="0 0 418 42" class="absolute top-2/3 left-0 h-[0.58em] w-full fill-purple-300/70"
-                            preserveAspectRatio="none">
-                            <path
-                                d="M203.371.916c-26.013-2.078-76.686 1.963-124.73 9.946L67.3 12.749C35.421 18.062 18.2 21.766 6.004 25.934 1.244 27.561.828 27.778.874 28.61c.07 1.214.828 1.121 9.595-1.176 9.072-2.377 17.15-3.92 39.246-7.496C123.565 7.986 157.869 4.492 195.942 5.046c7.461.108 19.25 1.696 19.17 2.582-.107 1.183-7.874 4.31-25.75 10.366-21.992 7.45-35.43 12.534-36.701 13.884-2.173 2.308-.202 4.407 4.442 4.734 2.654.187 3.263.157 15.593-.78 35.401-2.686 57.944-3.488 88.365-3.143 46.327.526 75.721 2.23 130.788 7.584 19.787 1.924 20.814 1.98 24.557 1.332l.066-.011c1.201-.203 1.53-1.825.399-2.335-2.911-1.31-4.893-1.604-22.048-3.261-57.509-5.556-87.871-7.36-132.059-7.842-23.239-.254-33.617-.116-50.627.674-11.629.54-42.371 2.494-46.696 2.967-2.359.259 8.133-3.625 26.504-9.81 23.239-7.825 27.934-10.149 28.304-14.005.417-4.348-3.529-6-16.878-7.066Z">
-                            </path>
-                        </svg><span class="relative">、Convenient Devops</span></span>
-                    <div class="mt-8">Code deploy software</div>
-                </h1>
-                <p class="mx-auto mt-8 max-w-2xl text-lg tracking-tight text-gray-600">
-                    Support Web、PHP、Python、JAVA and Golang deploy
-                </p>
-                <div class="mt-10 flex justify-center gap-x-6">
-                    <a
-                        class="group inline-flex items-center justify-center rounded-full py-2 px-4 text-sm font-semibold focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-900 text-white hover:bg-gray-700 hover:text-gray-100 active:bg-gray-800 active:text-gray-300 focus-visible:outline-gray-900"
-                        target="_blank" 
-                        href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy">
-                         Linux 
-                    </a>
-                    <a 
-                        class="group inline-flex ring-1 items-center justify-center rounded-full py-2 px-4 text-sm focus:outline-none ring-gray-200 text-gray-700 hover:text-gray-900 hover:ring-gray-300 active:bg-gray-100 active:text-gray-600 focus-visible:outline-purple-600 focus-visible:ring-gray-300"
-                        href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy.exe"
-                        target="_blank">
-                         Windows  
-                    </a>
-                    <a
-                        class="group inline-flex ring-1 items-center justify-center rounded-full py-2 px-4 text-sm focus:outline-none ring-gray-200 text-gray-700 hover:text-gray-900 hover:ring-gray-300 active:bg-gray-100 active:text-gray-600 focus-visible:outline-purple-600 focus-visible:ring-gray-300"
-                        target="_blank" 
-                        href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy.mac">
-                         MacOS 
-                    </a>
-                </div>
-            </div>
-            <div class="page2 bg-gray-50 pt-20 pb-28 sm:py-32 flex-col" id="product">
-                <div class="text-center mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                    Support Svn、<span class="text-purple-700">Git</span>
-                </div>
-                <div class="mx-auto text-center px-1 mt-6 text-lg leading-8 text-gray-600 max-w-2xl">
-                    A tool that can <span class="text-purple-700">release</span> code at any time, efficient, convenient and safe
-                </div>
-                <ul
-                    class="flex justify-center flex-wrap mt-8 text-sm font-medium text-center text-gray-500 border-b border-gray-200">
-                    <li class="mr-2 cursor-pointer" id="deploy">
-                        <span
-                            class="inline-block p-4 rounded-t-lg hover:text-gray-600 text-purple-600 bg-gray-200">
-                            Deploy
-                        </span>
-                    </li>
-                    <li class="mr-2 cursor-pointer" id="monitor">
-                        <span class="inline-block p-4 rounded-t-lg hover:text-gray-600 hover:bg-gray-100"">
-                            Monitor
-                        </span>
-                    </li>
-                    <li class="mr-2 cursor-pointer" id="terminal">
-                        <span class="inline-block p-4 rounded-t-lg hover:text-gray-600 hover:bg-gray-100">
-                            Terminal
-                        </span>
-                    </li>
-                    <li class="mr-2 cursor-pointer" id="sftp">
-                        <span class="inline-block p-4 rounded-t-lg hover:text-gray-600 hover:bg-gray-100">
-                            SFTP
-                        </span>
-                    </li>
-                </ul>
-                <img id="deployPic"
-                    class="px-1 mx-auto mt-16 rounded-s-lg w-12/12 sm:mt-20 lg:mt-16 lg:w-7/12 lg:max-w-4xl block"
-                    src="./assets/deploy.gif" />
-                <img id="monitorPic"
-                    class="px-1 mx-auto mt-16 rounded-s-lg w-12/12 sm:mt-20 lg:mt-16 lg:w-7/12 lg:max-w-4xl hidden"
-                    src="./assets/monitor.gif" />
-                <img id="terminalPic"
-                    class="px-1 mx-auto mt-16 rounded-s-lg w-12/12 sm:mt-20 lg:mt-16 lg:w-7/12 lg:max-w-4xl hidden"
-                    src="./assets/terminal.gif" />
-                <img id="sftpPic"
-                    class="px-1 mx-auto mt-16 rounded-s-lg w-12/12 sm:mt-20 lg:mt-16 lg:w-7/12 lg:max-w-4xl hidden"
-                    src="./assets/sftp.gif" />
-            </div>
-            <div class="bg-white py-24 sm:py-32" id="features">
-                <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div class="mx-auto max-w-2xl lg:text-center">
-                        <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                            The best time to give up manually transferring code is now
-                        </p>
-                        <p class="mt-6 text-lg leading-8 text-gray-600">
-                            For inexperienced developers, deployment is often a complex and time-consuming task. Using Goploy can avoid the tediousness and trouble caused by deployment.
-                        </p>
-                    </div>
-                    <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl">
-                        <dl class="grid max-w-xl grid-cols-1 gap-y-10 gap-x-8 lg:max-w-none lg:grid-cols-2 lg:gap-y-16">
-                            <div class="relative pl-16">
-                                <dt class="text-base font-semibold leading-7 text-gray-900">
-                                    <div
-                                        class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600">
-                                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z">
-                                            </path>
-                                        </svg>
-                                    </div>
-                                    Friendly interaction
-                                </dt>
-                                <dd class="mt-2 text-base leading-7 text-gray-600">
-                                    It provides an intuitive, interactive and friendly web interface, allowing your development and operation and maintenance teams to easily manage and monitor the entire software development and deployment process.
-                                    Speed up your team's workflow by eliminating the in-depth command line knowledge.
-                                </dd>
-                            </div>
-                            <div class="relative pl-16">
-                                <dt class="text-base font-semibold leading-7 text-gray-900">
-                                    <div
-                                        class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600">
-                                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z">
-                                            </path>
-                                        </svg>
-                                    </div>
-                                    Flexible permission model
-                                </dt>
-                                <dd class="mt-2 text-base leading-7 text-gray-600">
-                                    It comes with a flexible free permission model to ensure that you can conduct fine-grained permission management according to the needs of your team.
-                                    You can define permissions for different users and teams to control access to sensitive operations and environments.
-                                </dd>
-                            </div>
-                            <div class="relative pl-16">
-                                <dt class="text-base font-semibold leading-7 text-gray-900">
-                                    <div
-                                        class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600">
-                                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99">
-                                            </path>
-                                        </svg>
-                                    </div>
-                                    Automated deployment
-                                </dt>
-                                <dd class="mt-2 text-base leading-7 text-gray-600">
-                                    Built-in support for Webhook automated deployment means you can easily set up and trigger automated deployment processes.
-                                </dd>
-                            </div>
-                            <div class="relative pl-16">
-                                <dt class="text-base font-semibold leading-7 text-gray-900">
-                                    <div
-                                        class="absolute top-0 left-0 flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600">
-                                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
-                                            stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 01-3.6 9.75m6.633-4.596a18.666 18.666 0 01-2.485 5.33">
-                                            </path>
-                                        </svg>
-                                    </div>
-                                    Build notification
-                                </dt>
-                                <dd class="mt-2 text-base leading-7 text-gray-600">
-                                    Provides a powerful build notification mechanism to ensure your team is informed of the status and progress of the project at any time.
-                                </dd>
-                            </div>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-            <footer class="bg-slate-50">
-                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div class="py-16">
-                        <div class="flex justify-center">
-                            <a class="flex items-center" href="https://www.goploy.icu/#">
-                                <img class="h-10 w-auto" src="./assets/logo.png" />
-                                <img class="h-7 w-auto px-1" src="./assets/goploy.png" />
-                            </a>
-                        </div>
-                        <nav class="mt-10 text-sm" aria-label="quick links">
-                            <div class="-my-1 flex justify-center gap-x-6">
-                                <a href="#product"
-                                    class="cursor-pointer inline-block rounded-lg py-1 px-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">Product</a>
-                                <a href="#features"
-                                    class="cursor-pointer inline-block rounded-lg py-1 px-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">Features</a>
-                                <a href="https://docs.goploy.icu/"
-                                    class="cursor-pointer inline-block rounded-lg py-1 px-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-900">Document</a>
-                            </div>
-                        </nav>
-                    </div>
-                    <div class="flex flex-col items-center border-t border-slate-400/10 py-10 sm:flex-row-reverse sm:justify-between"
-                        id="about">
-                        <div class="flex text-sm text-slate-500 sm:mt-0">
-                            GPLv3
-                        </div>
-                        <p class="mt-6 text-sm text-slate-500 sm:mt-0">
-                            Copyright © 2023 Goploy. All rights reserved.
-                        </p>
-                    </div>
-                </div>
-            </footer>
-        </div>
+  <div id="lang-banner" class="lang-banner" role="region" aria-label="Language suggestion">
+    <div class="container lang-banner-inner">
+      <span>检测到中文浏览器环境，是否切换到简体中文官网？</span>
+      <a class="lang-banner-cta" href="./zh/" data-lang-choice="zh">切换到简体中文</a>
+      <button class="lang-banner-close" type="button" data-lang-dismiss aria-label="关闭语言提示">&times;</button>
     </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./" aria-label="Goploy Home">
+        <img src="./assets/logo.png" alt="" width="32" height="32" />
+        <span>Goploy</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#preview">Preview</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#compare">Compare</a>
+        <a class="nav-link" href="#quickstart">Quick Start</a>
+        <a class="nav-link" href="#ecosystem">Ecosystem</a>
+        <a class="nav-link" href="https://docs.goploy.cn" target="_blank" rel="noopener">
+          Docs
+          <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="nav-link" href="https://api-docs.goploy.cn" target="_blank" rel="noopener">
+          OpenAPI
+          <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-demo-btn" href="https://demo.goploy.cn" target="_blank" rel="noopener">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Live Demo
+        </a>
+        <a class="gh-star-btn" href="https://github.com/zhenorzz/goploy" target="_blank" rel="noopener" aria-label="Star Goploy on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.06.79 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span class="gh-star-label">Star</span>
+          <span class="gh-star-count" data-gh-stars>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span data-gh-stars-text></span>
+          </span>
+        </a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="lang-btn" href="./zh/" lang="zh-CN" data-lang-choice="zh">中文</a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#preview">Product Preview</a>
+    <a href="#features">Core Features</a>
+    <a href="#compare">Why Goploy</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#quickstart">Quick Start</a>
+    <a href="#ecosystem">Ecosystem</a>
+    <a href="https://docs.goploy.cn" target="_blank" rel="noopener">Documentation</a>
+    <a href="https://api-docs.goploy.cn" target="_blank" rel="noopener">OpenAPI Docs</a>
+    <a class="drawer-cta" href="https://demo.goploy.cn" target="_blank" rel="noopener">Try Live Demo</a>
+  </nav>
+
+  <main id="main">
+    <!-- Hero + Interactive Preview -->
+    <section class="hero" id="preview">
+      <div class="container hero-inner">
+        <a class="release-pill" href="https://github.com/zhenorzz/goploy/releases" target="_blank" rel="noopener">
+          <span class="badge-tag">v1.19.1</span>
+          <span>Open Source · GPLv3 · Go + Vue 3</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <h1 class="hero-title">
+          Ship code faster, manage servers
+          <span class="gradient-text">effortlessly</span>
+        </h1>
+
+        <p class="hero-desc">
+          A lightweight, self-hosted web deployment and server operations platform. Release Web, Go, Java, Python, and PHP apps over SSH, Rsync, or SFTP—with instant rollback, health checks, Web Terminal, and online SFTP in one single binary.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://demo.goploy.cn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            Try Live Demo
+          </a>
+          <a class="btn btn-secondary" href="#quickstart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Quick Start
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/zhenorzz/goploy" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.06.79 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <div class="download-bar" aria-label="Direct binary downloads">
+          <span class="download-bar-label">Prebuilt binaries:</span>
+          <a class="dl-chip" href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Linux amd64
+          </a>
+          <a class="dl-chip" href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy_arm64" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Linux arm64
+          </a>
+          <a class="dl-chip" href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy_arm64.mac" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            macOS Apple Silicon
+          </a>
+          <a class="dl-chip" href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy.mac" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            macOS Intel
+          </a>
+          <a class="dl-chip" href="https://github.com/zhenorzz/goploy/releases/latest/download/goploy.exe" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Windows
+          </a>
+        </div>
+
+        <!-- Product Showcase -->
+        <div class="showcase-wrap">
+          <div class="showcase-tabs" role="tablist" aria-label="Product screenshots">
+            <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true" data-showcase-tab="deploy" data-demo-hash="#/deploy/index">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              Deployment Workspace
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-showcase-tab="project" data-demo-hash="#/project/index">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              Project &amp; Hooks
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-showcase-tab="monitor" data-demo-hash="#/monitor/index">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Health Monitoring
+            </button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-showcase-tab="metrics" data-demo-hash="#/server/agent?serverId=1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Server Metrics
+            </button>
+          </div>
+
+          <div class="browser-halo">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-url" data-browser-url>demo.goploy.cn/#/deploy/index</div>
+                <a class="browser-open-demo" data-browser-demo-link href="https://demo.goploy.cn/#/deploy/index" target="_blank" rel="noopener">
+                  Open Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+              <div class="browser-stage">
+                <figure class="showcase-panel is-active" data-showcase-panel="deploy">
+                  <button class="showcase-img-btn" type="button" data-lightbox-src="./assets/screenshot-deploy-en.png" data-lightbox-alt="Goploy Deployment Workspace">
+                    <img src="./assets/screenshot-deploy-en.png" alt="Goploy Deployment Workspace showing live deployment cards, status filters, and quick actions" width="1440" height="820" />
+                  </button>
+                  <figcaption class="showcase-caption">
+                    <span>Real-time deployment progress, environment badges, commit traces, collapsible &amp; fullscreen log viewer, and one-click rollback.</span>
+                    <span class="showcase-zoom-hint">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                      Click to zoom
+                    </span>
+                  </figcaption>
+                </figure>
+
+                <figure class="showcase-panel" data-showcase-panel="project">
+                  <button class="showcase-img-btn" type="button" data-lightbox-src="./assets/screenshot-project-en.png" data-lightbox-alt="Goploy Project Management">
+                    <img src="./assets/screenshot-project-en.png" alt="Goploy Project Management with Git/SVN sources, custom variables, and script hooks" width="1440" height="820" loading="lazy" />
+                  </button>
+                  <figcaption class="showcase-caption">
+                    <span>Configure Git/SVN/FTP/SFTP sources, symlink releases, built-in offline script editor with variable autocomplete, and Webhooks.</span>
+                    <span class="showcase-zoom-hint">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                      Click to zoom
+                    </span>
+                  </figcaption>
+                </figure>
+
+                <figure class="showcase-panel" data-showcase-panel="monitor">
+                  <button class="showcase-img-btn" type="button" data-lightbox-src="./assets/screenshot-monitor-en.png" data-lightbox-alt="Goploy Health Monitoring">
+                    <img src="./assets/screenshot-monitor-en.png" alt="Goploy Health Monitoring for HTTP, TCP, Ping, process, and custom script probes" width="1440" height="820" loading="lazy" />
+                  </button>
+                  <figcaption class="showcase-caption">
+                    <span>Probe HTTP endpoints, TCP ports, ICMP ping, server processes, and custom shell scripts—with auto-recovery hooks and instant alerts.</span>
+                    <span class="showcase-zoom-hint">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                      Click to zoom
+                    </span>
+                  </figcaption>
+                </figure>
+
+                <figure class="showcase-panel" data-showcase-panel="metrics">
+                  <button class="showcase-img-btn" type="button" data-lightbox-src="./assets/screenshot-metrics-en.png" data-lightbox-alt="Goploy Real-Time Server Metrics">
+                    <img src="./assets/screenshot-metrics-en.png" alt="Goploy Real-Time Server Metrics powered by Goploy-Agent" width="1440" height="820" loading="lazy" />
+                  </button>
+                  <figcaption class="showcase-caption">
+                    <span>Visualize CPU, RAM, load average, TCP connections, bandwidth, and disk I/O with threshold alert rules via Goploy-Agent.</span>
+                    <span class="showcase-zoom-hint">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                      Click to zoom
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights-strip" aria-label="Key advantages">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div>
+            <div class="highlight-title">Single Binary</div>
+            <div class="highlight-desc">Embedded Vue 3 UI in one Go executable—zero JVM or heavy runtime.</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <div class="highlight-title">Agentless Deployment</div>
+            <div class="highlight-desc">Ships directly over SSH, Rsync, or SFTP with zero target-side setup.</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <div class="highlight-title">Cross-Platform</div>
+            <div class="highlight-desc">Runs smoothly across Linux, macOS (Intel &amp; Apple Silicon), and Windows.</div>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="highlight-title">100% Open Source</div>
+            <div class="highlight-desc">GPLv3 licensed, self-hosted, and built for full team control.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Core Capabilities</span>
+          <h2 class="section-title">Everything your team needs from commit to production</h2>
+          <p class="section-subtitle">
+            Replace fragile manual file transfers and scattered SSH scripts with a unified, auditable delivery workflow.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Row 1: 4 + 2 -->
+          <article class="feature-card bento-span-4" data-reveal style="--reveal-delay: 0ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+            </div>
+            <h3>Multi-Source Release &amp; Instant Rollback</h3>
+            <p>Pull from Git, SVN, FTP, or SFTP and ship serially or in parallel. Atomic symlink switching lets you roll back any release in under 2 seconds.</p>
+            <div class="mini-ui" aria-hidden="true">
+              <div class="mini-pipeline-head">
+                <span class="mini-proj">goploy-gateway <span class="mini-env">prod</span></span>
+                <span class="mini-rollback">&#8634; 1-Click Rollback &middot; 170b53f</span>
+              </div>
+              <div class="mini-steps">
+                <div class="mini-step">
+                  <div class="mini-step-top"><span>Git Pull</span><span class="mini-step-check">&#10003;</span></div>
+                  <span class="mini-step-time">0.8s</span>
+                </div>
+                <div class="mini-step">
+                  <div class="mini-step-top"><span>After Pull</span><span class="mini-step-check">&#10003;</span></div>
+                  <span class="mini-step-time">4.2s</span>
+                </div>
+                <div class="mini-step">
+                  <div class="mini-step-top"><span>Rsync &times;2</span><span class="mini-step-check">&#10003;</span></div>
+                  <span class="mini-step-time">1.4s</span>
+                </div>
+                <div class="mini-step">
+                  <div class="mini-step-top"><span>Reload</span><span class="mini-step-check">&#10003;</span></div>
+                  <span class="mini-step-time">0.3s</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card bento-span-2 is-accent" data-reveal style="--reveal-delay: 60ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>RBAC, Auth &amp; Alerts</h3>
+            <p>Isolate teams by namespace with fine-grained permissions, review approvals, LDAP/API Key auth, and instant IM webhooks.</p>
+            <div class="mini-ui" aria-hidden="true">
+              <div class="mini-list">
+                <div class="mini-row"><span>Auth</span><span class="mini-row-ok">JWT &middot; LDAP &middot; Key</span></div>
+                <div class="mini-row"><span>Alerts</span><span class="mini-row-ok">Feishu &middot; DingTalk</span></div>
+                <div class="mini-row"><span>Audit</span><span class="mini-row-ok">Full Trace Logs</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2: 2 + 2 + 2 -->
+          <article class="feature-card bento-span-2" data-reveal style="--reveal-delay: 0ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Online SFTP &amp; Offline Editor</h3>
+            <p>Visual remote file manager with drag-and-drop upload, server-to-server transfer, and built-in offline CodeEditor.</p>
+            <div class="mini-ui" aria-hidden="true">
+              <div class="mini-list">
+                <div class="mini-row"><span>/etc/nginx/goploy.conf</span><span class="mini-row-ok">Edit</span></div>
+                <div class="mini-row"><span>/data/www/goploy.toml</span><span class="mini-row-ok">Sync</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card bento-span-2" data-reveal style="--reveal-delay: 60ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Health Checks &amp; Metrics</h3>
+            <p>HTTP, TCP, ICMP, process, and script probes with auto-recovery hooks, plus real-time ECharts host metrics.</p>
+            <div class="mini-ui mini-spark" aria-hidden="true">
+              <div class="mini-spark-meta">
+                <span>api.goploy.cn/healthz</span>
+                <span class="mini-spark-badge">200 &middot; 18ms</span>
+              </div>
+              <svg viewBox="0 0 220 44" fill="none" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="spark-en" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 32 L24 28 L48 30 L72 20 L96 24 L120 14 L144 19 L168 12 L192 17 L220 10 L220 44 L0 44 Z" fill="url(#spark-en)" />
+                <path d="M0 32 L24 28 L48 30 L72 20 L96 24 L120 14 L144 19 L168 12 L192 17 L220 10" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="feature-card bento-span-2 is-accent" data-reveal style="--reveal-delay: 120ms">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Second-Level Cron &amp; Nginx</h3>
+            <p>Schedule server jobs with second-level accuracy and inspect logs, or edit, validate, and reload Nginx configs safely.</p>
+            <div class="mini-ui" aria-hidden="true">
+              <div class="mini-list">
+                <div class="mini-row"><span>0 3 * * * backup.sh</span><span class="mini-row-ok">exit 0</span></div>
+                <div class="mini-row"><span>nginx -t &amp;&amp; reload</span><span class="mini-row-ok">OK</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 3: 6-col split flagship -->
+          <article class="feature-card bento-span-6" data-reveal style="--reveal-delay: 0ms">
+            <div class="bento-split">
+              <div>
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </div>
+                <h3>Web Terminal (Xterm 6), CLI &amp; AI Agent (MCP)</h3>
+                <p>Open browser SSH terminals with multi-server broadcast and Asciinema audit playback—or let developers and AI agents trigger releases directly through Goploy-CLI and its built-in MCP server.</p>
+                <div class="feature-tags">
+                  <span class="feature-tag">Xterm 6</span>
+                  <span class="feature-tag">Session Replay</span>
+                  <span class="feature-tag">Goploy-CLI</span>
+                  <span class="feature-tag">MCP Server</span>
+                </div>
+              </div>
+              <div class="mini-terminal" aria-hidden="true">
+                <div class="mini-terminal-bar">
+                  <span>goploy-cli &middot; mcp-ready</span>
+                  <span>prod-gateway-01</span>
+                </div>
+                <pre class="mini-terminal-body"><span class="t-prompt">$</span> goploy deploy --project goploy-gateway --branch master
+<span class="t-ok">&#10003;</span> Pulled origin/master <span class="t-muted">(170b53f)</span>
+<span class="t-ok">&#10003;</span> Synced 2 servers via rsync <span class="t-muted">(1.8s)</span>
+<span class="t-ok">&#10003;</span> Health check passed &mdash; HTTP 200 /healthz
+<span class="t-prompt">$</span> <span class="t-cursor"></span></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="section section-subtle" id="compare">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Why Goploy</span>
+          <h2 class="section-title">Right-sized between manual SSH and heavyweight CI/CD</h2>
+          <p class="section-subtitle">
+            Skip the RAM overhead and YAML sprawl of enterprise CI clusters without settling for fragile manual file uploads.
+          </p>
+        </div>
+
+        <div class="compare-wrap" data-reveal>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th class="col-dim">Capability</th>
+                <th class="col-goploy">Goploy</th>
+                <th>Manual SSH / FTP</th>
+                <th>Heavy CI/CD (Jenkins etc.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-dim">Footprint &amp; Setup</td>
+                <td class="col-goploy"><span class="cmp-check"><span class="cmp-dot-ok">&#10003;</span>Single Go binary (~25MB RAM)</span></td>
+                <td class="col-other">Ad-hoc scripts per developer</td>
+                <td class="col-other">JVM / Runners (1GB+ RAM, plugins)</td>
+              </tr>
+              <tr>
+                <td class="col-dim">Target Server Setup</td>
+                <td class="col-goploy"><span class="cmp-check"><span class="cmp-dot-ok">&#10003;</span>Agentless (SSH / Rsync / SFTP)</span></td>
+                <td class="col-other">SSH / FTP only</td>
+                <td class="col-other">Often needs runner or agent</td>
+              </tr>
+              <tr>
+                <td class="col-dim">Instant Rollback</td>
+                <td class="col-goploy"><span class="cmp-check"><span class="cmp-dot-ok">&#10003;</span>1-click symlink switch (&lt; 2s)</span></td>
+                <td class="col-other">Manual re-upload &amp; restart</td>
+                <td class="col-other">Re-run full build pipeline</td>
+              </tr>
+              <tr>
+                <td class="col-dim">Web Terminal &amp; SFTP</td>
+                <td class="col-goploy"><span class="cmp-check"><span class="cmp-dot-ok">&#10003;</span>Built-in Xterm 6 + Replay + SFTP</span></td>
+                <td class="col-other">External tools (Xshell / FileZilla)</td>
+                <td class="col-other">Not included</td>
+              </tr>
+              <tr>
+                <td class="col-dim">Monitoring &amp; Cron</td>
+                <td class="col-goploy"><span class="cmp-check"><span class="cmp-dot-ok">&#10003;</span>Probes, host metrics &amp; 2nd-level Cron</span></td>
+                <td class="col-other">Separate tools &amp; crontab</td>
+                <td class="col-other">Requires external stack</td>
+              </tr>
+              <tr>
+                <td class="col-dim">IDE &amp; AI Agent (MCP)</td>
+                <td class="col-goploy"><span class="cmp-check"><span class="cmp-dot-ok">&#10003;</span>Official CLI, MCP, VS Code &amp; JetBrains</span></td>
+                <td class="col-other">None</td>
+                <td class="col-other">Custom API integration</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Architecture</span>
+          <h2 class="section-title">Clean, agentless delivery pipeline</h2>
+          <p class="section-subtitle">
+            Goploy pulls source code centrally, runs your build &amp; lifecycle hooks, transfers artifacts over SSH/Rsync/SFTP, and records every trace for instant rollback.
+          </p>
+        </div>
+
+        <div class="arch-card" data-reveal>
+          <img class="arch-img-light" src="./assets/architecture-light.svg" alt="Goploy Architecture Diagram (Light)" loading="lazy" />
+          <img class="arch-img-dark" src="./assets/architecture-dark.svg" alt="Goploy Architecture Diagram (Dark)" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section class="section section-subtle" id="quickstart">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Quick Start</span>
+          <h2 class="section-title">Up and running in under a minute</h2>
+          <p class="section-subtitle">
+            Requires MySQL 5.7+ / 8.0+. Goploy automatically initializes its schema and configuration on first boot.
+          </p>
+        </div>
+
+        <div class="quickstart-wrap" data-reveal>
+          <div class="code-tabs" role="tablist" aria-label="Installation options">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-code-tab="compose" data-filename="docker-compose.yml">Docker Compose</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="docker" data-filename="terminal">Docker Run</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="binary" data-filename="terminal">Prebuilt Binary</button>
+          </div>
+
+          <div class="code-window">
+            <div class="code-header">
+              <span class="code-filename" data-code-filename>docker-compose.yml</span>
+              <button class="copy-btn" type="button" data-copy-btn data-copied-text="Copied!">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+
+            <div class="code-panel is-active" data-code-panel="compose">
+              <pre><code>services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: change_me_password
+      MYSQL_DATABASE: goploy
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  goploy:
+    image: zhenorzz/goploy:latest
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_USER_PASSWORD: change_me_password
+      DB_NAME: goploy
+    volumes:
+      - goploy_data:/opt/goploy/repository
+
+volumes:
+  mysql_data:
+  goploy_data:</code></pre>
+            </div>
+
+            <div class="code-panel" data-code-panel="docker">
+              <pre><code>docker run -d \
+  --name goploy \
+  --restart unless-stopped \
+  -p 8080:80 \
+  -e DB_HOST=&lt;your-mysql-host&gt; \
+  -e DB_PORT=3306 \
+  -e DB_USER=root \
+  -e DB_USER_PASSWORD=&lt;your-password&gt; \
+  -e DB_NAME=goploy \
+  -v /path/to/goploy/repository:/opt/goploy/repository \
+  zhenorzz/goploy:latest</code></pre>
+            </div>
+
+            <div class="code-panel" data-code-panel="binary">
+              <pre><code># Download latest Linux amd64 release
+curl -fsSL -o goploy https://github.com/zhenorzz/goploy/releases/latest/download/goploy
+chmod +x ./goploy
+
+# Launch interactive setup wizard
+./goploy</code></pre>
+            </div>
+          </div>
+
+          <div class="quickstart-note">
+            <span>Default credentials: <code>admin</code> / <code>admin!@#</code> (change immediately after first login)</span>
+            <a href="https://docs.goploy.cn" target="_blank" rel="noopener">Read full installation guide &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem -->
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Ecosystem</span>
+          <h2 class="section-title">Deploy from Web, CLI, IDE, or AI Agents</h2>
+          <p class="section-subtitle">
+            Extend Goploy across your entire engineering workflow with official companions.
+          </p>
+        </div>
+
+        <div class="eco-grid">
+          <a class="eco-card" href="https://github.com/goploy-devops/goploy-cli" target="_blank" rel="noopener" data-reveal style="--reveal-delay: 0ms">
+            <div class="eco-head">
+              <span class="eco-badge">CLI &amp; MCP</span>
+              <svg class="eco-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </div>
+            <h3>Goploy-CLI</h3>
+            <p>Command-line client &amp; built-in MCP server so developers and AI agents can trigger and inspect deployments directly.</p>
+          </a>
+
+          <a class="eco-card" href="https://github.com/zhenorzz/goploy-agent" target="_blank" rel="noopener" data-reveal style="--reveal-delay: 50ms">
+            <div class="eco-head">
+              <span class="eco-badge">Monitoring</span>
+              <svg class="eco-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </div>
+            <h3>Goploy-Agent</h3>
+            <p>Optional lightweight daemon that streams real-time CPU, RAM, load, TCP, bandwidth, and disk I/O metrics.</p>
+          </a>
+
+          <a class="eco-card" href="https://github.com/goploy-devops/goploy-vscode" target="_blank" rel="noopener" data-reveal style="--reveal-delay: 100ms">
+            <div class="eco-head">
+              <span class="eco-badge">IDE Extension</span>
+              <svg class="eco-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </div>
+            <h3>Goploy-VSCode</h3>
+            <p>Trigger builds, inspect deployment logs, and manage projects without leaving Visual Studio Code.</p>
+          </a>
+
+          <a class="eco-card" href="https://github.com/goploy-devops/goploy-jetbrains" target="_blank" rel="noopener" data-reveal style="--reveal-delay: 150ms">
+            <div class="eco-head">
+              <span class="eco-badge">IDE Plugin</span>
+              <svg class="eco-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </div>
+            <h3>Goploy-JetBrains</h3>
+            <p>Native plugin for GoLand, IntelliJ IDEA, WebStorm, and PyCharm—search Goploy in the Marketplace.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="cta-box" data-reveal>
+          <h2>Ready to leave manual deployments behind?</h2>
+          <p>Explore the full interface instantly in our interactive browser sandbox—no signup or server setup required.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://demo.goploy.cn" target="_blank" rel="noopener">
+              Launch Live Demo
+            </a>
+            <a class="btn btn-secondary" href="https://docs.goploy.cn" target="_blank" rel="noopener">
+              Read Documentation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./">
+            <img src="./assets/logo.png" alt="" width="30" height="30" />
+            <span>Goploy</span>
+          </a>
+          <p class="footer-brand-desc">
+            Lightweight, self-hosted web deployment &amp; server operations platform built with Go and Vue 3.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="https://demo.goploy.cn" target="_blank" rel="noopener">Live Demo</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#compare">Why Goploy</a></li>
+            <li><a href="#quickstart">Quick Start</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="https://docs.goploy.cn" target="_blank" rel="noopener">Documentation</a></li>
+            <li><a href="https://api-docs.goploy.cn" target="_blank" rel="noopener">OpenAPI Reference</a></li>
+            <li><a href="https://hub.docker.com/r/zhenorzz/goploy" target="_blank" rel="noopener">Docker Hub</a></li>
+            <li><a href="https://github.com/zhenorzz/goploy/releases" target="_blank" rel="noopener">Releases</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/zhenorzz/goploy" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://gitee.com/goploy/goploy" target="_blank" rel="noopener">Gitee Mirror</a></li>
+            <li><a href="mailto:zhenorzz@gmail.com">zhenorzz@gmail.com</a></li>
+            <li><a href="./zh/" data-lang-choice="zh">简体中文</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright &copy; 2019&ndash;2026 Goploy. Released under the GPLv3 License.</span>
+        <a href="https://github.com/zhenorzz/goploy/blob/master/LICENSE" target="_blank" rel="noopener">GPLv3 License</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="./assets/main.js" defer></script>
 </body>
-<script>
-    var deploy = document.getElementById('deploy');
-    var monitor = document.getElementById('monitor');
-    var terminal = document.getElementById('terminal');
-    var sftp = document.getElementById('sftp');
-
-    var deployPic = document.getElementById('deployPic');
-    var monitorPic = document.getElementById('monitorPic');
-    var terminalPic = document.getElementById('terminalPic');
-    var sftpPic = document.getElementById('sftpPic');
-
-    // 绑定点击事件处理程序到 LI 元素
-    deploy.addEventListener('click', (event) => {
-        var span = deploy.getElementsByTagName('span')[0]
-        span.classList.add('bg-gray-200')
-        span.classList.add('text-purple-600')
-        span.classList.remove('hover:bg-gray-100')
-
-        var span = monitor.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-        
-        var span = terminal.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        var span = sftp.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        deployPic.classList.remove('hidden')
-        deployPic.classList.add('block')
-        monitorPic.classList.add('hidden')
-        terminalPic.classList.add('hidden')
-        sftpPic.classList.add('hidden')
-    });
-    monitor.addEventListener('click', (event) => {
-        var span = monitor.getElementsByTagName('span')[0]
-        span.classList.add('bg-gray-200')
-        span.classList.add('text-purple-600')
-        span.classList.remove('hover:bg-gray-100')
-
-        var span = deploy.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-        
-        var span = terminal.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        var span = sftp.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        monitorPic.classList.remove('hidden')
-        monitorPic.classList.add('block')
-        deployPic.classList.add('hidden')
-        terminalPic.classList.add('hidden')
-        sftpPic.classList.add('hidden')
-    });
-    terminal.addEventListener('click', (event) => {
-        var span = terminal.getElementsByTagName('span')[0]
-        span.classList.add('bg-gray-200')
-        span.classList.add('text-purple-600')
-        span.classList.remove('hover:bg-gray-100')
-
-        var span = deploy.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-        
-        var span = monitor.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        var span = sftp.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        terminalPic.classList.remove('hidden')
-        terminalPic.classList.add('block')
-        deployPic.classList.add('hidden')
-        monitorPic.classList.add('hidden')
-        sftpPic.classList.add('hidden')
-    });
-    sftp.addEventListener('click', (event) => {
-        var span = sftp.getElementsByTagName('span')[0]
-        span.classList.add('bg-gray-200')
-        span.classList.add('text-purple-600')
-        span.classList.remove('hover:bg-gray-100')
-
-        var span = deploy.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-        
-        var span = terminal.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        var span = monitor.getElementsByTagName('span')[0]
-        span.classList.remove('bg-gray-200')
-        span.classList.remove('text-purple-600')
-        span.classList.add('hover:bg-gray-100')
-
-        sftpPic.classList.remove('hidden')
-        sftpPic.classList.add('block')
-        deployPic.classList.add('hidden')
-        monitorPic.classList.add('hidden')
-        terminalPic.classList.add('hidden')
-    });
-</script>
 </html>
