@@ -518,27 +518,37 @@
           <span class="section-eyebrow">Quick Start</span>
           <h2 class="section-title">Up and running in under a minute</h2>
           <p class="section-subtitle">
-            Requires MySQL 5.7+ / 8.0+. Goploy automatically initializes its schema and configuration on first boot.
+            Ships with embedded SQLite by default (zero external database required), and supports MySQL 5.7+ / 8.0+ for high-concurrency production setups.
           </p>
         </div>
 
         <div class="quickstart-wrap" data-reveal>
           <div class="code-tabs" role="tablist" aria-label="Installation options">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-code-tab="compose" data-filename="docker-compose.yml">Docker Compose</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="docker" data-filename="terminal">Docker Run</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-code-tab="docker" data-filename="terminal">Docker (SQLite)</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="compose" data-filename="docker-compose.yml">Docker Compose (MySQL)</button>
             <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="binary" data-filename="terminal">Prebuilt Binary</button>
           </div>
 
           <div class="code-window">
             <div class="code-header">
-              <span class="code-filename" data-code-filename>docker-compose.yml</span>
+              <span class="code-filename" data-code-filename>terminal</span>
               <button class="copy-btn" type="button" data-copy-btn data-copied-text="Copied!">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span data-copy-label>Copy</span>
               </button>
             </div>
 
-            <div class="code-panel is-active" data-code-panel="compose">
+            <div class="code-panel is-active" data-code-panel="docker">
+              <pre><code># Single container with embedded SQLite (persisted to /opt/goploy/repository/goploy.db)
+docker run -d \
+  --name goploy \
+  --restart unless-stopped \
+  -p 8080:80 \
+  -v goploy_data:/opt/goploy/repository \
+  zhenorzz/goploy:latest</code></pre>
+            </div>
+
+            <div class="code-panel" data-code-panel="compose">
               <pre><code>services:
   mysql:
     image: mysql:8.0
@@ -574,20 +584,6 @@
 volumes:
   mysql_data:
   goploy_data:</code></pre>
-            </div>
-
-            <div class="code-panel" data-code-panel="docker">
-              <pre><code>docker run -d \
-  --name goploy \
-  --restart unless-stopped \
-  -p 8080:80 \
-  -e DB_HOST=&lt;your-mysql-host&gt; \
-  -e DB_PORT=3306 \
-  -e DB_USER=root \
-  -e DB_USER_PASSWORD=&lt;your-password&gt; \
-  -e DB_NAME=goploy \
-  -v /path/to/goploy/repository:/opt/goploy/repository \
-  zhenorzz/goploy:latest</code></pre>
             </div>
 
             <div class="code-panel" data-code-panel="binary">

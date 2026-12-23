@@ -510,27 +510,38 @@
           <span class="section-eyebrow">快速开始</span>
           <h2 class="section-title">不到一分钟完成私有化部署</h2>
           <p class="section-subtitle">
-            仅依赖 MySQL 5.7+ / 8.0+，首次启动自动初始化数据库表结构并生成配置文件。
+            默认内置 SQLite（零外部依赖，开箱即用），也支持 MySQL 5.7+ / 8.0+，首次启动自动初始化表结构并生成配置文件。
           </p>
         </div>
 
         <div class="quickstart-wrap" data-reveal>
           <div class="code-tabs" role="tablist" aria-label="安装方式">
-            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-code-tab="compose" data-filename="docker-compose.yml">Docker Compose（推荐）</button>
-            <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="docker" data-filename="终端命令">Docker 运行</button>
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-code-tab="docker" data-filename="终端命令">单容器 SQLite（最快）</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="compose" data-filename="docker-compose.yml">Docker Compose（MySQL）</button>
             <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="binary" data-filename="终端命令">二进制包</button>
           </div>
 
           <div class="code-window">
             <div class="code-header">
-              <span class="code-filename" data-code-filename>docker-compose.yml</span>
+              <span class="code-filename" data-code-filename>终端命令</span>
               <button class="copy-btn" type="button" data-copy-btn data-copied-text="已复制">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span data-copy-label>复制</span>
               </button>
             </div>
 
-            <div class="code-panel is-active" data-code-panel="compose">
+            <div class="code-panel is-active" data-code-panel="docker">
+              <pre><code># 单容器零依赖启动，SQLite 自动持久化至 /opt/goploy/repository/goploy.db
+docker run -d \
+  --name goploy \
+  --restart unless-stopped \
+  -p 8080:80 \
+  -e TZ=Asia/Shanghai \
+  -v goploy_data:/opt/goploy/repository \
+  zhenorzz/goploy:latest</code></pre>
+            </div>
+
+            <div class="code-panel" data-code-panel="compose">
               <pre><code>services:
   mysql:
     image: mysql:8.0
@@ -566,20 +577,6 @@
 volumes:
   mysql_data:
   goploy_data:</code></pre>
-            </div>
-
-            <div class="code-panel" data-code-panel="docker">
-              <pre><code>docker run -d \
-  --name goploy \
-  --restart unless-stopped \
-  -p 8080:80 \
-  -e DB_HOST=&lt;你的MySQL地址&gt; \
-  -e DB_PORT=3306 \
-  -e DB_USER=root \
-  -e DB_USER_PASSWORD=&lt;你的密码&gt; \
-  -e DB_NAME=goploy \
-  -v /path/to/goploy/repository:/opt/goploy/repository \
-  zhenorzz/goploy:latest</code></pre>
             </div>
 
             <div class="code-panel" data-code-panel="binary">
